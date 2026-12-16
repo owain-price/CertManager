@@ -118,6 +118,12 @@ O  = $OrgUnit
 CN = $Fqdn
 
 [ v3_req ]
+# Apple platforms (iOS 13+, macOS 10.15+) reject TLS server certificates that lack an
+# ExtendedKeyUsage containing serverAuth, even when they chain to a trusted private CA.
+# clientAuth is kept as well, matching the default certificates on Crestron devices.
+basicConstraints = critical, CA:FALSE
+keyUsage = critical, digitalSignature, keyEncipherment
+extendedKeyUsage = serverAuth, clientAuth
 subjectAltName = @alt_names
 
 [ alt_names ]
